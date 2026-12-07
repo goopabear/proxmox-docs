@@ -1,4 +1,6 @@
-## Once SSH’ed into a new VM, run this first-time setup before anything else:
+# First-Time VM Setup
+
+Once SSH'ed into a new VM, run this first-time setup before anything else:
 
 ```bash
 sudo apt update && sudo apt upgrade -y
@@ -6,19 +8,19 @@ sudo apt install -y qemu-guest-agent
 sudo systemctl enable --now qemu-guest-agent
 ```
 
-# =======================================================================================================
+---
 
-### What each line does and why it matters:
+## What each line does and why it matters
 
-| | |
+| Command | What it does |
 |---|---|
 | `sudo apt update && sudo apt upgrade -y` | **Refreshes the package list, then upgrades everything installed.** `update` downloads the latest catalog of available package versions; `upgrade -y` then installs those updates without asking for confirmation. A brand-new VM usually ships with packages that are weeks or months out of date, so this pulls in security patches and bug fixes before you build anything on top of it. The `&&` means the upgrade only runs if the update succeeded. |
 | `sudo apt install -y qemu-guest-agent` | **Installs the QEMU Guest Agent.** This is a small helper that lets Proxmox (the host) talk to the running VM. Without it, Proxmox can't see the VM's real IP address in the web UI, and operations like shutdown or backup are "blind." |
 | `sudo systemctl enable --now qemu-guest-agent` | **Starts the agent now and on every boot.** `--now` starts it immediately so you don't have to reboot; `enable` registers it to launch automatically at startup so it survives restarts. |
 
-# =======================================================================================================
+---
 
-### Why the guest agent is significant in Proxmox:
+## Why the guest agent is significant in Proxmox
 
 Once it's running, enable **"QEMU Guest Agent"** in the VM's *Options* tab in the Proxmox web UI. This gives you:
 
