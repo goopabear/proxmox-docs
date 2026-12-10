@@ -1,10 +1,14 @@
-# Basic Linux Commands
+# Module 1: Basic Linux Commands
 
 A quick reference for the commands I use most when working in the VM.
 
+> See the [table of contents](README.md) for the full command index.
+
+---
+
 ## System information
 
-### `date`
+### 1. `date`
 Show the current date and time.
 ```bash
 date
@@ -17,7 +21,7 @@ date
 
 ---
 
-### `uptime`
+### 2. `uptime`
 Show how long the system has been running, plus load averages.
 ```bash
 uptime
@@ -30,7 +34,7 @@ uptime
 
 ---
 
-### `df`
+### 3. `df`
 Show disk space usage per filesystem.
 ```bash
 df -h
@@ -44,7 +48,7 @@ df -h
 
 ---
 
-### `free`
+### 4. `free`
 Show memory (RAM) usage.
 ```bash
 free -h
@@ -60,7 +64,7 @@ free -h
 
 ## Navigating and inspecting files
 
-### `pwd`
+### 5. `pwd`
 Print the current directory ("where am I?").
 ```bash
 pwd
@@ -68,7 +72,7 @@ pwd
 
 ---
 
-### `cd`
+### 6. `cd`
 Change directory. `cd ..` goes up one level; `cd` alone goes home.
 ```bash
 cd /var/log
@@ -82,7 +86,7 @@ cd /var/log
 
 ---
 
-### `ls`
+### 7. `ls`
 List files in the current directory. You can pass multiple paths to list them all at once.
 ```bash
 ls
@@ -102,7 +106,7 @@ ls ~ /usr
 
 ---
 
-### `file`
+### 8. `file`
 Show what type a file is (text, binary, image, etc.).
 ```bash
 file syslog
@@ -115,7 +119,7 @@ file syslog
 
 ---
 
-### `less`
+### 9. `less`
 View a file one screen at a time.
 ```bash
 less syslog
