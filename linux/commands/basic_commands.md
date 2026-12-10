@@ -4,36 +4,127 @@ A quick reference for the commands I use most when working in the VM.
 
 ## System information
 
-| Command | What it does |
-|---|---|
-| `date` | Show the current date and time. |
-| `uptime` | Show how long the system has been running, plus load averages. |
-| `df -h` | Show disk space usage per filesystem (`-h` = human-readable sizes). |
-| `free -h` | Show memory (RAM) usage (`-h` = human-readable sizes). |
-
+### `date`
+Show the current date and time.
 ```bash
 date
+```
+
+| Option | What it does |
+|---|---|
+| `-u` | Show time in UTC instead of local time. |
+| `+'%Y-%m-%d'` | Custom format (here: `2026-12-09`). Useful in scripts and filenames. |
+
+---
+
+### `uptime`
+Show how long the system has been running, plus load averages.
+```bash
 uptime
+```
+
+| Option | What it does |
+|---|---|
+| `-p` | "Pretty" output, e.g. `up 3 hours, 5 minutes`. |
+| `-s` | Show the date/time the system booted. |
+
+---
+
+### `df`
+Show disk space usage per filesystem.
+```bash
 df -h
+```
+
+| Option | What it does |
+|---|---|
+| `-h` | Human-readable sizes (K/M/G) instead of raw blocks. |
+| `-T` | Also show each filesystem's type (ext4, xfs, etc.). |
+| `-i` | Show inode usage instead of block usage. |
+
+---
+
+### `free`
+Show memory (RAM) usage.
+```bash
 free -h
 ```
+
+| Option | What it does |
+|---|---|
+| `-h` | Human-readable sizes. |
+| `-m` / `-g` | Force output in MB / GB. |
+| `-s <n>` | Refresh every `n` seconds (e.g. `free -h -s 2`). |
 
 ---
 
 ## Navigating and inspecting files
 
-| Command | What it does |
-|---|---|
-| `pwd` | Print the current directory ("where am I?"). |
-| `cd <dir>` | Change directory. `cd ..` goes up one level; `cd` alone goes home. |
-| `ls` | List files in the current directory. `ls -la` shows hidden files and details. |
-| `file <name>` | Show what type a file is (text, binary, image, etc.). |
-| `less <name>` | View a file one screen at a time. Press `q` to quit, `/` to search. |
-
+### `pwd`
+Print the current directory ("where am I?").
 ```bash
 pwd
+```
+
+---
+
+### `cd`
+Change directory. `cd ..` goes up one level; `cd` alone goes home.
+```bash
 cd /var/log
+```
+
+| Shortcut | What it does |
+|---|---|
+| `cd ..` | Go up one level. |
+| `cd ~` or `cd` | Go to your home directory. |
+| `cd -` | Go back to the previous directory. |
+
+---
+
+### `ls`
+List files in the current directory. You can pass multiple paths to list them all at once.
+```bash
+ls
 ls -la
+ls ~ /usr
+```
+
+| Option | What it does |
+|---|---|
+| `-l` | Long format: permissions, owner, size, modified date. |
+| `-a` | Show hidden files (those starting with `.`). |
+| `-h` | Human-readable sizes (pair with `-l`). |
+| `-t` | Sort by modification time, newest first. |
+| `-R` | Recurse into subdirectories. |
+
+> Most common in practice: `ls -lah` (detailed, hidden files, readable sizes).
+
+---
+
+### `file`
+Show what type a file is (text, binary, image, etc.).
+```bash
 file syslog
+```
+
+| Option | What it does |
+|---|---|
+| `-i` | Show the MIME type (e.g. `text/plain`). |
+| `-b` | Brief output — just the type, no filename. |
+
+---
+
+### `less`
+View a file one screen at a time.
+```bash
 less syslog
 ```
+
+| Key / Option | What it does |
+|---|---|
+| `q` | Quit. |
+| `/text` | Search forward for `text` (`n` = next match). |
+| `G` / `g` | Jump to the end / start of the file. |
+| `-N` | Show line numbers. |
+| `+F` | Follow the file as it grows (like `tail -f`). |
