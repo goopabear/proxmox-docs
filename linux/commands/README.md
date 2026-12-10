@@ -17,3 +17,7 @@ Reference notes for the Linux commands I use when working in the VM.
 | 7 | [`ls`](01-basic-commands.md#7-ls) | List files. |
 | 8 | [`file`](01-basic-commands.md#8-file) | Show what type a file is. |
 | 9 | [`less`](01-basic-commands.md#9-less) | View a file one screen at a time. |
+
+## Module 2: [File Navigation](02-file-navigation.md)
+
+Keyboard shortcuts for moving around inside `less`.

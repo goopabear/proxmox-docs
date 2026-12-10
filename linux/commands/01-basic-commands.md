@@ -132,3 +132,5 @@ less syslog
 | `G` / `g` | Jump to the end / start of the file. |
 | `-N` | Show line numbers. |
 | `+F` | Follow the file as it grows (like `tail -f`). |
+
+> See [Module 2: File Navigation](02-file-navigation.md) for the full list of in-viewer shortcuts.
