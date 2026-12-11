@@ -1,4 +1,4 @@
-# Module 4: Manipulating Files and Directories
+# Module 3: Manipulating Files and Directories
 
 Commands for creating, copying, moving, deleting, and linking files and directories.
 
@@ -137,7 +137,7 @@ ln -sfn /opt/app/v2 /opt/app/current   # repoint "current" to a new version
 ```
 
 > Check where a symlink points with `ls -l` — it shows `linkname -> target`.
-> Symlinks are everywhere on Linux: recall from [Module 3](03-directory-structure.md) that `/bin` is often just a symlink to `/usr/bin`.
+> Symlinks are everywhere on Linux: recall from the [Linux Directory Structure](../directory-structure.md) reference that `/bin` is often just a symlink to `/usr/bin`.
 
 ---
 
@@ -157,4 +157,4 @@ ln -sfn /opt/app/v2 /opt/app/current   # repoint "current" to a new version
 
 ---
 
-> See [Module 1: Basic Commands](01-basic-commands.md) for `ls`, `cd`, and `pwd`, and [Module 3](03-directory-structure.md) for where these files live.
+> See [Module 1: Basic Commands](01-basic-commands.md) for `ls`, `cd`, and `pwd`, and the [Linux Directory Structure](../directory-structure.md) reference for where these files live.

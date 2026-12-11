@@ -22,21 +22,32 @@ Reference notes for the Linux commands I use when working in the VM.
 
 Keyboard shortcuts for moving around inside `less`.
 
-## Module 3: [Linux Directory Structure](03-directory-structure.md)
-
-The top-level directories of the Linux filesystem (FHS) and what each is for — `/bin`, `/etc`, `/home`, `/var`, `/proc`, and the rest.
-
-## Module 4: [Manipulating Files and Directories](04-manipulating-files.md)
+## Module 3: [Manipulating Files and Directories](03-manipulating-files.md)
 
 | #                 | Command                                     | Description                         |
 |-------------------|---------------------------------------------|-------------------------------------|
 | **Create**        |                                             |                                     |
-| 1                 | [`mkdir`](04-manipulating-files.md#1-mkdir) | Make a new directory.               |
-| 2                 | [`cp`](04-manipulating-files.md#2-cp)       | Copy a file or directory.           |
+| 1                 | [`mkdir`](03-manipulating-files.md#1-mkdir) | Make a new directory.               |
+| 2                 | [`cp`](03-manipulating-files.md#2-cp)       | Copy a file or directory.           |
 | **Move / rename** |                                             |                                     |
-| 3                 | [`mv`](04-manipulating-files.md#3-mv)       | Move or rename a file or directory. |
+| 3                 | [`mv`](03-manipulating-files.md#3-mv)       | Move or rename a file or directory. |
 | **Delete**        |                                             |                                     |
-| 4                 | [`rm`](04-manipulating-files.md#4-rm)       | Remove (delete) files.              |
-| 5                 | [`rmdir`](04-manipulating-files.md#5-rmdir) | Remove an empty directory.          |
+| 4                 | [`rm`](03-manipulating-files.md#4-rm)       | Remove (delete) files.              |
+| 5                 | [`rmdir`](03-manipulating-files.md#5-rmdir) | Remove an empty directory.          |
 | **Link**          |                                             |                                     |
-| 6                 | [`ln`](04-manipulating-files.md#6-ln)       | Create a hard or symbolic link.     |
+| 6                 | [`ln`](03-manipulating-files.md#6-ln)       | Create a hard or symbolic link.     |
+
+## Module 4: [Finding Files](04-finding-files.md)
+
+Shell wildcards (`*`, `?`, `[ ]`, `{ }`) plus the lookup commands:
+
+| #   | Command                                  | Description                                           |
+|-----|------------------------------------------|-------------------------------------------------------|
+| 1   | [`find`](04-finding-files.md#1-find)     | Search a directory tree by name, type, size, or time. |
+| 2   | [`locate`](04-finding-files.md#2-locate) | Find files fast using a prebuilt index.               |
+| 3   | [`which`](04-finding-files.md#3-which)   | Show the path of the executable for a command.        |
+| 4   | [`grep`](04-finding-files.md#4-grep)     | Search inside files by content.                       |
+
+---
+
+> **See also:** [Linux Directory Structure](../directory-structure.md) — the filesystem layout (FHS) and where installed software lives.

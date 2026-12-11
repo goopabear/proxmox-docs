@@ -7,3 +7,4 @@
 ## Reference
 
 - [Linux commands — table of contents](linux/commands/README.md)
+- [Linux directory structure](linux/directory-structure.md)
