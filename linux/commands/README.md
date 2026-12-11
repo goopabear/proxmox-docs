@@ -21,3 +21,7 @@ Reference notes for the Linux commands I use when working in the VM.
 ## Module 2: [File Navigation](02-file-navigation.md)
 
 Keyboard shortcuts for moving around inside `less`.
+
+## Module 3: [Linux Directory Structure](03-directory-structure.md)
+
+The top-level directories of the Linux filesystem (FHS) and what each is for — `/bin`, `/etc`, `/home`, `/var`, `/proc`, and the rest.
