@@ -102,5 +102,55 @@ ls /
 
 ---
 
+## Where does installed software go?
+
+When you install something like Docker, VS Code, or Ollama, the **program** and your **personal settings** for it end up in different places. The program is shared system-wide (one copy for all users); each user gets their own config under their home directory.
+
+### The program (binaries, libraries)
+
+Where it lands depends on *how* you install it:
+
+| Install method | Where it goes | Needs `sudo`? |
+|---|---|---|
+| Distro package manager (`apt`, `dnf`) | `/usr/bin`, `/usr/lib`, `/usr/share`; config in `/etc` | Yes |
+| Compiled yourself / a manual install script | `/usr/local/bin`, `/usr/local/lib` (this is what `/usr/local` is *for*) | Yes |
+| Self-contained third-party app | `/opt` | Yes |
+| User-only installs (`pip install --user`, `npm` user prefix, Flatpak `--user`, `cargo install`) | `~/.local/bin`, `~/.local/lib` | No |
+
+> System-wide installs need `sudo` precisely *because* those directories are owned by root, outside your home dir.
+
+### Your settings and data (per user)
+
+Config, caches, and data for each tool live under your home directory:
+
+| Location | What's there |
+|---|---|
+| `~/.config/<app>` | App configuration (modern standard, e.g. `~/.config/Code`). |
+| `~/.local/share/<app>` | App data files. |
+| `~/.cache/<app>` | Re-downloadable cache data. |
+| `~/.<app>` | Older-style per-app dirs, e.g. `~/.docker`, `~/.ollama`, `~/.ssh`. |
+
+Examples for the tools above:
+
+| Tool | Binary (typical) | Your data in home |
+|---|---|---|
+| Docker | `/usr/bin/docker` | `~/.docker/` (CLI config) |
+| VS Code | `/usr/bin/code`, `/usr/share/code` | `~/.config/Code/`, extensions in `~/.vscode/` |
+| Ollama | `/usr/bin/ollama` | `~/.ollama/models/` (downloaded models — can be many GB) |
+
+### Find where something actually ended up
+
+```bash
+which docker        # path to the binary, e.g. /usr/bin/docker
+```
+
+| Command | What it does |
+|---|---|
+| `which <cmd>` | Show the path of the binary that runs for `<cmd>`. |
+| `command -v <cmd>` | Same idea; also resolves shell built-ins and aliases. |
+| `type <cmd>` | Show whether it's a binary, alias, function, or built-in. |
+
+---
+
 > Quick way to explore any of these in the VM: `ls -lah /etc`, `ls /var/log`, or `cat /proc/cpuinfo`.
 > See [Module 1: Basic Commands](01-basic-commands.md) for `ls`, `cd`, and `less`.
