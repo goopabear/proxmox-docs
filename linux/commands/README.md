@@ -28,11 +28,15 @@ The top-level directories of the Linux filesystem (FHS) and what each is for —
 
 ## Module 4: [Manipulating Files and Directories](04-manipulating-files.md)
 
-| #   | Command                                     | Description                         |
-|-----|---------------------------------------------|-------------------------------------|
-| 1   | [`mkdir`](04-manipulating-files.md#1-mkdir) | Make a new directory.               |
-| 2   | [`cp`](04-manipulating-files.md#2-cp)       | Copy a file or directory.           |
-| 3   | [`mv`](04-manipulating-files.md#3-mv)       | Move or rename a file or directory. |
-| 4   | [`rm`](04-manipulating-files.md#4-rm)       | Remove (delete) files.              |
-| 5   | [`rmdir`](04-manipulating-files.md#5-rmdir) | Remove an empty directory.          |
-| 6   | [`ln`](04-manipulating-files.md#6-ln)       | Create a hard or symbolic link.     |
+| #                 | Command                                     | Description                         |
+|-------------------|---------------------------------------------|-------------------------------------|
+| **Create**        |                                             |                                     |
+| 1                 | [`mkdir`](04-manipulating-files.md#1-mkdir) | Make a new directory.               |
+| 2                 | [`cp`](04-manipulating-files.md#2-cp)       | Copy a file or directory.           |
+| **Move / rename** |                                             |                                     |
+| 3                 | [`mv`](04-manipulating-files.md#3-mv)       | Move or rename a file or directory. |
+| **Delete**        |                                             |                                     |
+| 4                 | [`rm`](04-manipulating-files.md#4-rm)       | Remove (delete) files.              |
+| 5                 | [`rmdir`](04-manipulating-files.md#5-rmdir) | Remove an empty directory.          |
+| **Link**          |                                             |                                     |
+| 6                 | [`ln`](04-manipulating-files.md#6-ln)       | Create a hard or symbolic link.     |
