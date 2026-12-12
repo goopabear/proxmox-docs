@@ -1,27 +1,9 @@
 # Module 4: Finding Files
 
-Commands for locating files by name, content, or path — plus the shell **wildcards** you combine with them.
+Commands for locating files by name, content, or path.
 
 > See the [table of contents](README.md) for the full command index.
-
----
-
-## Wildcards (globbing)
-
-Before the commands: the shell expands these patterns into matching filenames *before* the command runs. They work with almost any command (`ls`, `cp`, `rm`, etc.), not just the lookup tools below.
-
-| Pattern | Matches | Brief example |
-|---|---|---|
-| `*` | Any number of characters (including none). | `ls *.txt` → all `.txt` files |
-| `?` | Exactly one character. | `ls file?.txt` → `file1.txt`, `fileA.txt` |
-| `[abc]` | One character from the set. | `ls file[12].txt` → `file1.txt`, `file2.txt` |
-| `[a-z]` | One character in the range. | `ls [a-c]*` → names starting a, b, or c |
-| `[!abc]` | One character **not** in the set. | `ls file[!1].txt` → not `file1.txt` |
-| `{a,b}` | Any of the comma-separated options (brace expansion). | `ls *.{jpg,png}` → `.jpg` and `.png` files |
-
-> `*` is greedy and case-sensitive: `*.TXT` won't match `notes.txt`.
-> Quote a pattern (`"*.txt"`) when you want the **command**, not the shell, to expand it — `find` needs this.
-> `ls *` lists the **contents** of any matched directory (and only one level deep, not recursively). Use `ls -d */` to list the directories themselves.
+> Pair these with the shell [wildcards](../wildcards.md) (`*`, `?`, `[ ]`, `{ }`) to match files by pattern.
 
 ---
 

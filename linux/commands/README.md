@@ -39,7 +39,7 @@ Keyboard shortcuts for moving around inside `less`.
 
 ## Module 4: [Finding Files](04-finding-files.md)
 
-Shell wildcards (`*`, `?`, `[ ]`, `{ }`) plus the lookup commands:
+The lookup commands (combine them with the shell [wildcards](../wildcards.md)):
 
 | #   | Command                                  | Description                                           |
 |-----|------------------------------------------|-------------------------------------------------------|
@@ -50,4 +50,4 @@ Shell wildcards (`*`, `?`, `[ ]`, `{ }`) plus the lookup commands:
 
 ---
 
-> **See also:** [Linux Directory Structure](../directory-structure.md) — the filesystem layout (FHS) and where installed software lives.
+> **See also:** [Linux Wildcards](../wildcards.md) — shell globbing patterns (`*`, `?`, `[ ]`, `{ }`), and [Linux Directory Structure](../directory-structure.md) — the filesystem layout (FHS) and where installed software lives.
