@@ -134,3 +134,22 @@ less syslog
 | `+F` | Follow the file as it grows (like `tail -f`). |
 
 > See [Module 2: File Navigation](02-file-navigation.md) for the full list of in-viewer shortcuts.
+
+---
+
+## Getting help
+
+### 10. `man`
+Show the manual page for a command — the built-in docs for options and usage.
+```bash
+man ls
+```
+
+| Option / Key | What it does |
+|---|---|
+| `-k <word>` | Search all manual pages for `word` (e.g. `man -k copy`). |
+| `<n> <cmd>` | Open a specific section, e.g. `man 5 passwd` for the file format. |
+| `/text` | Search within the page (it opens in `less`, so the same keys apply). |
+| `q` | Quit the manual viewer. |
+
+> Pages are grouped into sections (1 = commands, 5 = file formats, 8 = admin commands). If a name exists in several, `man` shows section 1 unless you ask for another.
