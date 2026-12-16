@@ -133,7 +133,7 @@ less syslog
 | `-N` | Show line numbers. |
 | `+F` | Follow the file as it grows (like `tail -f`). |
 
-> See [Module 2: File Navigation](02-file-navigation.md) for the full list of in-viewer shortcuts.
+> See [Module 2: File Navigation](02-file-navigation.md) for the full list of in-viewer shortcuts, and the [Linux Directory Structure](../directory-structure.md) reference for files worth paging through (e.g. `less /var/log/syslog`).
 
 ---
 
