@@ -57,6 +57,28 @@ The lookup commands (combine them with the shell [wildcards](../wildcards.md)):
 | 3   | [`which`](04-finding-files.md#3-which)   | Show the path of the executable for a command.        |
 | 4   | [`grep`](04-finding-files.md#4-grep)     | Search inside files by content.                       |
 
+## Module 5: [Processes and Jobs](05-processes.md)
+
+| #                          | Command                                        | Description                                 |
+|----------------------------|------------------------------------------------|---------------------------------------------|
+| **Viewing processes**      |                                                |                                             |
+| 1                          | [`ps`](05-processes.md#1-ps)                   | Snapshot of current processes.              |
+| 2                          | [`top`](05-processes.md#2-top)                 | Live, refreshing view of running tasks.     |
+| **Job control**            |                                                |                                             |
+| 3                          | [`jobs`](05-processes.md#3-jobs)               | List active jobs in this shell.             |
+| 4                          | [`bg`](05-processes.md#4-bg)                   | Resume a job in the background.             |
+| 5                          | [`fg`](05-processes.md#5-fg)                   | Bring a job to the foreground.              |
+| **Signalling / stopping**  |                                                |                                             |
+| 6                          | [`kill`](05-processes.md#6-kill)               | Send a signal to a process by PID.          |
+| 7                          | [`killall`](05-processes.md#7-killall)         | Kill processes by name.                     |
+| **Scheduling priority**    |                                                |                                             |
+| 8                          | [`nice`](05-processes.md#8-nice)               | Start a program with modified priority.     |
+| 9                          | [`renice`](05-processes.md#9-renice)           | Change a running process's priority.        |
+| **Persistence / power**    |                                                |                                             |
+| 10                         | [`nohup`](05-processes.md#10-nohup)            | Run a command immune to hangups.            |
+| 11                         | [`halt`/`poweroff`/`reboot`](05-processes.md#11-halt--poweroff--reboot) | Halt, power off, or restart. |
+| 12                         | [`shutdown`](05-processes.md#12-shutdown)      | Shut down or reboot, optionally delayed.    |
+
 ---
 
-> **See also:** [Linux Wildcards](../wildcards.md) — shell globbing patterns (`*`, `?`, `[ ]`, `{ }`), and [Linux Directory Structure](../directory-structure.md) — the filesystem layout (FHS) and where installed software lives.
+> **See also:** [Linux Wildcards](../wildcards.md) — shell globbing patterns (`*`, `?`, `[ ]`, `{ }`); [Setting Variables](../variables.md) — shell and environment variables, `export`, and command substitution; [Quoting & Escaping](../quoting.md) — `"..."` vs `'...'` vs `\` and the variable-expansion quirks; and [Linux Directory Structure](../directory-structure.md) — the filesystem layout (FHS) and where installed software lives.
