@@ -19,6 +19,13 @@ Reference notes for the Linux commands I use when working in the VM.
 | 9                                   | [`less`](01-basic-commands.md#9-less)     | View a file one screen at a time.          |
 | **Getting help**                    |                                           |                                            |
 | 10                                  | [`man`](01-basic-commands.md#10-man)      | Show the manual page for a command.        |
+| 11                                  | [`help`](01-basic-commands.md#11-help)    | Show help for shell built-in commands.     |
+| 12                                  | [`whatis`](01-basic-commands.md#12-whatis)| One-line description of a command.         |
+| 13                                  | [`apropos`](01-basic-commands.md#13-apropos)| Search man descriptions by keyword.      |
+| 14                                  | [`info`](01-basic-commands.md#14-info)    | Read the GNU Info manual.                  |
+| **Working with commands**           |                                           |                                            |
+| 15                                  | [`type`](01-basic-commands.md#15-type)    | Show how a command name is interpreted.    |
+| 16                                  | [`alias`](01-basic-commands.md#16-alias)  | Create a shortcut for a longer command.    |
 
 ## Module 2: [File Navigation](02-file-navigation.md)
 

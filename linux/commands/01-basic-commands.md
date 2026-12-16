@@ -153,3 +153,96 @@ man ls
 | `q` | Quit the manual viewer. |
 
 > Pages are grouped into sections (1 = commands, 5 = file formats, 8 = admin commands). If a name exists in several, `man` shows section 1 unless you ask for another.
+
+---
+
+### 11. `help`
+Show usage help for shell **built-in** commands — the ones `man` doesn't cover (`cd`, `alias`, `type`, etc.).
+```bash
+help cd
+```
+
+| Option | What it does |
+|---|---|
+| `-d` | Short one-line description only. |
+| *(no args)* | List all available shell builtins. |
+
+> `man` documents external programs; `help` documents Bash builtins. If `man cd` fails, try `help cd`.
+
+---
+
+### 12. `whatis`
+Show the one-line description of a command (the summary line from its manual page).
+```bash
+whatis ls
+```
+
+| Option | What it does |
+|---|---|
+| `-w` | Match using wildcards, e.g. `whatis -w "cp*"`. |
+
+> Reads a prebuilt index; if a new command isn't found, refresh it with `sudo mandb`.
+
+---
+
+### 13. `apropos`
+Search the manual page **descriptions** by keyword — find a command when you only know what it should do. Same as `man -k`.
+```bash
+apropos "copy files"
+```
+
+| Option | What it does |
+|---|---|
+| `-e` | Exact keyword match only. |
+| `-a` | Require **all** keywords to match (AND instead of OR). |
+
+> The flip side of `whatis`: `whatis` takes a command name and returns its description; `apropos` takes a description and returns command names.
+
+---
+
+### 14. `info`
+Read the GNU **Info** manual for a command — often longer and more tutorial-style than `man`.
+```bash
+info coreutils
+```
+
+| Key | What it does |
+|---|---|
+| `Space` / `Backspace` | Page down / up. |
+| `n` / `p` | Jump to the next / previous node. |
+| `q` | Quit. |
+
+> Falls back to the man page when no Info manual exists for the command.
+
+---
+
+## Working with commands
+
+### 15. `type`
+Show how a name would be interpreted: a shell builtin, an alias, a function, or an executable on your `PATH`.
+```bash
+type ls
+```
+
+| Option | What it does |
+|---|---|
+| `-a` | Show **all** forms of the name (e.g. an alias *and* the file it shadows). |
+| `-t` | Print just the kind: `alias`, `builtin`, `function`, or `file`. |
+
+> Unlike [`which`](04-finding-files.md#3-which) (which only finds files on `PATH`), `type` also recognises builtins, aliases, and functions — so it's the better "what actually runs?" check. See [Directory Structure](../directory-structure.md#find-where-something-actually-ended-up) for `which` vs. `command -v` vs. `type`.
+
+---
+
+### 16. `alias`
+Create a shortcut for a longer command (applies to the current shell session).
+```bash
+alias ll='ls -lah'
+```
+
+| Usage | What it does |
+|---|---|
+| `alias` | List all currently defined aliases. |
+| `alias name='cmd'` | Define (or redefine) an alias. |
+| `unalias name` | Remove an alias. |
+
+> Aliases set at the prompt vanish when the shell closes — add them to `~/.bashrc` to make them permanent. Use `type <name>` to check what a name currently points to.
