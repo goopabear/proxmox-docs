@@ -1,8 +1,8 @@
-# Module 1: Basic Linux Commands
+# Basic Linux Commands
 
 A quick reference for the commands I use most when working in the VM.
 
-> See the [table of contents](README.md) for the full command index.
+> See the [table of contents](../README.md) for the full command index.
 
 ---
 
@@ -133,7 +133,7 @@ less syslog
 | `-N` | Show line numbers. |
 | `+F` | Follow the file as it grows (like `tail -f`). |
 
-> See [Module 2: File Navigation](02-file-navigation.md) for the full list of in-viewer shortcuts, and the [Linux Directory Structure](../directory-structure.md) reference for files worth paging through (e.g. `less /var/log/syslog`).
+> See [File Navigation](file-navigation.md) for the full list of in-viewer shortcuts, and the [Linux Directory Structure](../files/directory-structure.md) reference for files worth paging through (e.g. `less /var/log/syslog`).
 
 ---
 
@@ -229,7 +229,7 @@ type ls
 | `-a` | Show **all** forms of the name (e.g. an alias *and* the file it shadows). |
 | `-t` | Print just the kind: `alias`, `builtin`, `function`, or `file`. |
 
-> Unlike [`which`](04-finding-files.md#3-which) (which only finds files on `PATH`), `type` also recognises builtins, aliases, and functions — so it's the better "what actually runs?" check. See [Directory Structure](../directory-structure.md#find-where-something-actually-ended-up) for `which` vs. `command -v` vs. `type`.
+> Unlike [`which`](../files/finding-files.md#3-which) (which only finds files on `PATH`), `type` also recognises builtins, aliases, and functions — so it's the better "what actually runs?" check. See [Directory Structure](../files/directory-structure.md#find-where-something-actually-ended-up) for `which` vs. `command -v` vs. `type`.
 
 ---
 

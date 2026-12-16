@@ -1,6 +1,6 @@
-# Module 2: File Navigation
+# File Navigation
 
-Keyboard shortcuts for moving around inside `less` (see the [`less` command](01-basic-commands.md#9-less) in Module 1).
+Keyboard shortcuts for moving around inside `less` (see the [`less` command](basic-commands.md#9-less)).
 
 ## Scrolling
 

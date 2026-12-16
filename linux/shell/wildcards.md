@@ -38,4 +38,4 @@ rm report*.txt      # delete report1.txt, report2.txt, and report10.txt
 
 ---
 
-> See [Module 4: Finding Files](commands/04-finding-files.md) for the `find`, `locate`, `which`, and `grep` commands you combine these patterns with.
+> See [Finding Files](../files/finding-files.md) for the `find`, `locate`, `which`, and `grep` commands you combine these patterns with.

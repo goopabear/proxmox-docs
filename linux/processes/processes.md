@@ -1,8 +1,8 @@
-# Module 5: Processes and Jobs
+# Processes and Jobs
 
 Commands for seeing what's running, controlling jobs, adjusting priority, and powering the system down.
 
-> See the [table of contents](README.md) for the full command index.
+> See the [table of contents](../README.md) for the full command index.
 
 ---
 
@@ -233,4 +233,4 @@ sudo shutdown -c                               # changed my mind
 
 ---
 
-> See [Module 1: Basic Commands](01-basic-commands.md) for `free` and `uptime` (system load), and [Module 4: Finding Files](04-finding-files.md) for `grep`, handy for filtering `ps` output.
+> See [Basic Commands](../basics/basic-commands.md) for `free` and `uptime` (system load), and [Finding Files](../files/finding-files.md) for `grep`, handy for filtering `ps` output.

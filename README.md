@@ -6,6 +6,6 @@
 
 ## Reference
 
-- [Linux commands — table of contents](linux/commands/README.md)
-- [Linux wildcards (globbing)](linux/wildcards.md)
-- [Linux directory structure](linux/directory-structure.md)
+- [Linux notes — table of contents](linux/README.md)
+- [Linux wildcards (globbing)](linux/shell/wildcards.md)
+- [Linux directory structure](linux/files/directory-structure.md)

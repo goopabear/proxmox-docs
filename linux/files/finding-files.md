@@ -1,9 +1,9 @@
-# Module 4: Finding Files
+# Finding Files
 
 Commands for locating files by name, content, or path.
 
-> See the [table of contents](README.md) for the full command index.
-> Pair these with the shell [wildcards](../wildcards.md) (`*`, `?`, `[ ]`, `{ }`) to match files by pattern.
+> See the [table of contents](../README.md) for the full command index.
+> Pair these with the shell [wildcards](../shell/wildcards.md) (`*`, `?`, `[ ]`, `{ }`) to match files by pattern.
 
 ---
 
@@ -57,7 +57,7 @@ which docker
 |---|---|
 | `-a` | Show **all** matches on `PATH`, not just the first. |
 
-> See [Module 3: Directory Structure](../directory-structure.md#find-where-something-actually-ended-up) for `which` vs. `command -v` vs. `type`.
+> See [Directory Structure](directory-structure.md#find-where-something-actually-ended-up) for `which` vs. `command -v` vs. `type`.
 
 ---
 
@@ -94,4 +94,4 @@ grep -l "TODO" *.py                 # which .py files mention TODO
 
 ---
 
-> See [Module 1: Basic Commands](01-basic-commands.md) for `ls` and `less`, and [Module 3](03-manipulating-files.md) for acting on the files you find.
+> See [Basic Commands](../basics/basic-commands.md) for `ls` and `less`, and [Manipulating Files](manipulating-files.md) for acting on the files you find.

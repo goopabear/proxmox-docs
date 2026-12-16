@@ -26,7 +26,7 @@ Linux follows the **Filesystem Hierarchy Standard (FHS)**. Everything starts fro
 └── media -> auto-mounted removable media
 ```
 
-> See the [Linux commands index](commands/README.md) for the command reference.
+> See the [Linux commands index](../README.md) for the command reference.
 
 ---
 
@@ -153,4 +153,4 @@ which docker        # path to the binary, e.g. /usr/bin/docker
 ---
 
 > Quick way to explore any of these in the VM: `ls -lah /etc`, `ls /var/log`, or `cat /proc/cpuinfo`.
-> See [Module 1: Basic Commands](commands/01-basic-commands.md) for `ls`, `cd`, and `less`.
+> See [Basic Commands](../basics/basic-commands.md) for `ls`, `cd`, and `less`.
