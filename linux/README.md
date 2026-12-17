@@ -140,4 +140,4 @@ How the shell expands what you type *before* a command runs. These three topics 
 
 ### [File Navigation](viewing/file-navigation.md)
 
-Keyboard shortcuts for moving around inside the `less` pager (scrolling, searching, jumping). Pairs with the [`less` command](commands/commands.md#9-less).
+Keyboard shortcuts for moving around inside the `less` pager (scrolling, searching, jumping). Pairs with the [`less` command](commands/commands.md#14-less).
