@@ -98,7 +98,7 @@ echo "Hello, ${USER:-guest}"   # uses "guest" if USER is empty
 
 ## Making a variable permanent
 
-Variables set at the prompt vanish when the shell closes (just like [aliases](../basics/basic-commands.md#16-alias)). To keep one, add the `export` line to a startup file:
+Variables set at the prompt vanish when the shell closes (just like [aliases](../commands/commands.md#16-alias)). To keep one, add the `export` line to a startup file:
 
 | File | When it loads |
 |---|---|

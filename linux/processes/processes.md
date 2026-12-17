@@ -233,4 +233,4 @@ sudo shutdown -c                               # changed my mind
 
 ---
 
-> See [Basic Commands](../basics/basic-commands.md) for `free` and `uptime` (system load), and [Finding Files](../files/finding-files.md) for `grep`, handy for filtering `ps` output.
+> See [Linux Commands](../commands/commands.md) for `free` and `uptime` (system load), and [Finding Files](../files/finding-files.md) for `grep`, handy for filtering `ps` output.

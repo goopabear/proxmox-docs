@@ -157,4 +157,4 @@ ln -sfn /opt/app/v2 /opt/app/current   # repoint "current" to a new version
 
 ---
 
-> See [Basic Commands](../basics/basic-commands.md) for `ls`, `cd`, and `pwd`, and the [Linux Directory Structure](directory-structure.md) reference for where these files live.
+> See [Linux Commands](../commands/commands.md) for `ls`, `cd`, and `pwd`, and the [Linux Directory Structure](directory-structure.md) reference for where these files live.

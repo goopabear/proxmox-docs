@@ -153,4 +153,4 @@ which docker        # path to the binary, e.g. /usr/bin/docker
 ---
 
 > Quick way to explore any of these in the VM: `ls -lah /etc`, `ls /var/log`, or `cat /proc/cpuinfo`.
-> See [Basic Commands](../basics/basic-commands.md) for `ls`, `cd`, and `less`.
+> See [Linux Commands](../commands/commands.md) for `ls`, `cd`, and `less`.

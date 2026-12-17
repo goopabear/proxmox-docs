@@ -1,6 +1,6 @@
-# Basic Linux Commands
+# Linux Commands
 
-A quick reference for the commands I use most when working in the VM.
+A quick reference for the commands I use most when working in the VM, with their common options.
 
 > See the [table of contents](../README.md) for the full command index.
 
@@ -133,7 +133,7 @@ less syslog
 | `-N` | Show line numbers. |
 | `+F` | Follow the file as it grows (like `tail -f`). |
 
-> See [File Navigation](file-navigation.md) for the full list of in-viewer shortcuts, and the [Linux Directory Structure](../files/directory-structure.md) reference for files worth paging through (e.g. `less /var/log/syslog`).
+> See [File Navigation](../viewing/file-navigation.md) for the full list of in-viewer shortcuts, and the [Linux Directory Structure](../files/directory-structure.md) reference for files worth paging through (e.g. `less /var/log/syslog`).
 
 ---
 
@@ -246,3 +246,21 @@ alias ll='ls -lah'
 | `unalias name` | Remove an alias. |
 
 > Aliases set at the prompt vanish when the shell closes — add them to `~/.bashrc` to make them permanent. Use `type <name>` to check what a name currently points to.
+
+---
+
+## Permissions
+
+### 17. `chmod`
+Change a file's permission bits — who may read, write, or run it. Takes either octal (`755`) or symbolic (`u+x`) notation.
+```bash
+chmod +x script.sh       # make it executable
+chmod 644 notes.txt      # rw-r--r--
+```
+
+| Option | What it does |
+|---|---|
+| `-R` | Recursive — apply to a directory and everything in it. |
+| `-v` | Verbose — report each file changed. |
+
+> This is just the summary. See the [File Permissions and Ownership](../files/permissions.md#changing-permissions--chmod) reference for the full `rwx` / octal breakdown and the related `chown`, `chgrp`, and `umask` commands.

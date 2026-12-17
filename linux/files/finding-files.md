@@ -94,4 +94,4 @@ grep -l "TODO" *.py                 # which .py files mention TODO
 
 ---
 
-> See [Basic Commands](../basics/basic-commands.md) for `ls` and `less`, and [Manipulating Files](manipulating-files.md) for acting on the files you find.
+> See [Linux Commands](../commands/commands.md) for `ls` and `less`, and [Manipulating Files](manipulating-files.md) for acting on the files you find.

@@ -4,43 +4,42 @@ Reference notes for the Linux commands and shell behaviour I use when working in
 
 | Folder | What's in it |
 |---|---|
-| [`basics/`](#basics) | Everyday commands and the `less` pager. |
-| [`files/`](#files) | The filesystem layout and how to create, move, delete, and find files. |
+| [`commands/`](#commands) | Everyday commands and their common options. |
+| [`files/`](#files) | The filesystem layout, how to create, move, delete, and find files, and who's allowed to. |
 | [`shell/`](#shell) | How the shell expands what you type: variables, quoting, and wildcards. |
 | [`processes/`](#processes) | Seeing what's running, job control, priority, and powering down. |
+| [`viewing/`](#viewing) | Moving around inside files with the `less` pager. |
 
 ---
 
-## basics
+## commands
 
-### [Basic Linux Commands](basics/basic-commands.md)
+### [Linux Commands](commands/commands.md)
 
 | #                                   | Command                                   | Description                                |
 |-------------------------------------|-------------------------------------------|--------------------------------------------|
 | **System information**              |                                           |                                            |
-| 1                                   | [`date`](basics/basic-commands.md#1-date)     | Show the current date and time.        |
-| 2                                   | [`uptime`](basics/basic-commands.md#2-uptime) | Show how long the system has been running. |
-| 3                                   | [`df`](basics/basic-commands.md#3-df)         | Show disk space usage per filesystem.  |
-| 4                                   | [`free`](basics/basic-commands.md#4-free)     | Show memory (RAM) usage.               |
+| 1                                   | [`date`](commands/commands.md#1-date)     | Show the current date and time.        |
+| 2                                   | [`uptime`](commands/commands.md#2-uptime) | Show how long the system has been running. |
+| 3                                   | [`df`](commands/commands.md#3-df)         | Show disk space usage per filesystem.  |
+| 4                                   | [`free`](commands/commands.md#4-free)     | Show memory (RAM) usage.               |
 | **Navigating and inspecting files** |                                           |                                            |
-| 5                                   | [`pwd`](basics/basic-commands.md#5-pwd)       | Print the current directory.           |
-| 6                                   | [`cd`](basics/basic-commands.md#6-cd)         | Change directory.                      |
-| 7                                   | [`ls`](basics/basic-commands.md#7-ls)         | List files.                            |
-| 8                                   | [`file`](basics/basic-commands.md#8-file)     | Show what type a file is.              |
-| 9                                   | [`less`](basics/basic-commands.md#9-less)     | View a file one screen at a time.      |
+| 5                                   | [`pwd`](commands/commands.md#5-pwd)       | Print the current directory.           |
+| 6                                   | [`cd`](commands/commands.md#6-cd)         | Change directory.                      |
+| 7                                   | [`ls`](commands/commands.md#7-ls)         | List files.                            |
+| 8                                   | [`file`](commands/commands.md#8-file)     | Show what type a file is.              |
+| 9                                   | [`less`](commands/commands.md#9-less)     | View a file one screen at a time.      |
 | **Getting help**                    |                                           |                                            |
-| 10                                  | [`man`](basics/basic-commands.md#10-man)      | Show the manual page for a command.    |
-| 11                                  | [`help`](basics/basic-commands.md#11-help)    | Show help for shell built-in commands. |
-| 12                                  | [`whatis`](basics/basic-commands.md#12-whatis)| One-line description of a command.     |
-| 13                                  | [`apropos`](basics/basic-commands.md#13-apropos)| Search man descriptions by keyword.  |
-| 14                                  | [`info`](basics/basic-commands.md#14-info)    | Read the GNU Info manual.              |
+| 10                                  | [`man`](commands/commands.md#10-man)      | Show the manual page for a command.    |
+| 11                                  | [`help`](commands/commands.md#11-help)    | Show help for shell built-in commands. |
+| 12                                  | [`whatis`](commands/commands.md#12-whatis)| One-line description of a command.     |
+| 13                                  | [`apropos`](commands/commands.md#13-apropos)| Search man descriptions by keyword.  |
+| 14                                  | [`info`](commands/commands.md#14-info)    | Read the GNU Info manual.              |
 | **Working with commands**           |                                           |                                            |
-| 15                                  | [`type`](basics/basic-commands.md#15-type)    | Show how a command name is interpreted.|
-| 16                                  | [`alias`](basics/basic-commands.md#16-alias)  | Create a shortcut for a longer command.|
-
-### [File Navigation](basics/file-navigation.md)
-
-Keyboard shortcuts for moving around inside `less`.
+| 15                                  | [`type`](commands/commands.md#15-type)    | Show how a command name is interpreted.|
+| 16                                  | [`alias`](commands/commands.md#16-alias)  | Create a shortcut for a longer command.|
+| **Permissions**                     |                                           |                                            |
+| 17                                  | [`chmod`](commands/commands.md#17-chmod)  | Change a file's permission bits. → [full reference](files/permissions.md) |
 
 ---
 
@@ -75,6 +74,17 @@ The lookup commands (combine them with the shell [wildcards](shell/wildcards.md)
 | 2   | [`locate`](files/finding-files.md#2-locate) | Find files fast using a prebuilt index.            |
 | 3   | [`which`](files/finding-files.md#3-which)   | Show the path of the executable for a command.     |
 | 4   | [`grep`](files/finding-files.md#4-grep)     | Search inside files by content.                    |
+
+### [File Permissions and Ownership](files/permissions.md)
+
+Who can read, write, and run a file — the `rwx` string, octal notation, and the commands that change them:
+
+| #   | Command                                      | Description                                        |
+|-----|----------------------------------------------|----------------------------------------------------|
+| 1   | [`chmod`](files/permissions.md#changing-permissions--chmod)   | Change permission bits (octal or symbolic). |
+| 2   | [`chown`](files/permissions.md#changing-ownership--chown-and-chgrp) | Change a file's owner (and group).    |
+| 3   | [`chgrp`](files/permissions.md#chgrp--change-group-only)      | Change a file's group.                     |
+| 4   | [`umask`](files/permissions.md#the-default-umask)             | Show or set the default permissions for new files. |
 
 ---
 
@@ -113,3 +123,11 @@ How the shell expands what you type *before* a command runs. These three topics 
 | 10                         | [`nohup`](processes/processes.md#10-nohup)     | Run a command immune to hangups.            |
 | 11                         | [`halt`/`poweroff`/`reboot`](processes/processes.md#11-halt--poweroff--reboot) | Halt, power off, or restart. |
 | 12                         | [`shutdown`](processes/processes.md#12-shutdown) | Shut down or reboot, optionally delayed.  |
+
+---
+
+## viewing
+
+### [File Navigation](viewing/file-navigation.md)
+
+Keyboard shortcuts for moving around inside the `less` pager (scrolling, searching, jumping). Pairs with the [`less` command](commands/commands.md#9-less).
