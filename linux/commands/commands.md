@@ -6,9 +6,88 @@ A quick reference for the commands I use most when working in the VM, with their
 
 ---
 
+## Getting help
+
+### 1. `man`
+Show the manual page for a command — the built-in docs for options and usage.
+```bash
+man ls
+```
+
+| Option / Key | What it does |
+|---|---|
+| `-k <word>` | Search all manual pages for `word` (e.g. `man -k copy`). |
+| `<n> <cmd>` | Open a specific section, e.g. `man 5 passwd` for the file format. |
+| `/text` | Search within the page (it opens in `less`, so the same keys apply). |
+| `q` | Quit the manual viewer. |
+
+> Pages are grouped into sections (1 = commands, 5 = file formats, 8 = admin commands). If a name exists in several, `man` shows section 1 unless you ask for another.
+
+---
+
+### 2. `help`
+Show usage help for shell **built-in** commands — the ones `man` doesn't cover (`cd`, `alias`, `type`, etc.).
+```bash
+help cd
+```
+
+| Option | What it does |
+|---|---|
+| `-d` | Short one-line description only. |
+| *(no args)* | List all available shell builtins. |
+
+> `man` documents external programs; `help` documents Bash builtins. If `man cd` fails, try `help cd`.
+
+---
+
+### 3. `whatis`
+Show the one-line description of a command (the summary line from its manual page).
+```bash
+whatis ls
+```
+
+| Option | What it does |
+|---|---|
+| `-w` | Match using wildcards, e.g. `whatis -w "cp*"`. |
+
+> Reads a prebuilt index; if a new command isn't found, refresh it with `sudo mandb`.
+
+---
+
+### 4. `apropos`
+Search the manual page **descriptions** by keyword — find a command when you only know what it should do. Same as `man -k`.
+```bash
+apropos "copy files"
+```
+
+| Option | What it does |
+|---|---|
+| `-e` | Exact keyword match only. |
+| `-a` | Require **all** keywords to match (AND instead of OR). |
+
+> The flip side of `whatis`: `whatis` takes a command name and returns its description; `apropos` takes a description and returns command names.
+
+---
+
+### 5. `info`
+Read the GNU **Info** manual for a command — often longer and more tutorial-style than `man`.
+```bash
+info coreutils
+```
+
+| Key | What it does |
+|---|---|
+| `Space` / `Backspace` | Page down / up. |
+| `n` / `p` | Jump to the next / previous node. |
+| `q` | Quit. |
+
+> Falls back to the man page when no Info manual exists for the command.
+
+---
+
 ## System information
 
-### 1. `date`
+### 6. `date`
 Show the current date and time.
 ```bash
 date
@@ -21,7 +100,7 @@ date
 
 ---
 
-### 2. `uptime`
+### 7. `uptime`
 Show how long the system has been running, plus load averages.
 ```bash
 uptime
@@ -34,7 +113,7 @@ uptime
 
 ---
 
-### 3. `df`
+### 8. `df`
 Show disk space usage per filesystem.
 ```bash
 df -h
@@ -48,7 +127,7 @@ df -h
 
 ---
 
-### 4. `free`
+### 9. `free`
 Show memory (RAM) usage.
 ```bash
 free -h
@@ -64,7 +143,7 @@ free -h
 
 ## Navigating and inspecting files
 
-### 5. `pwd`
+### 10. `pwd`
 Print the current directory ("where am I?").
 ```bash
 pwd
@@ -72,7 +151,7 @@ pwd
 
 ---
 
-### 6. `cd`
+### 11. `cd`
 Change directory. `cd ..` goes up one level; `cd` alone goes home.
 ```bash
 cd /var/log
@@ -86,7 +165,7 @@ cd /var/log
 
 ---
 
-### 7. `ls`
+### 12. `ls`
 List files in the current directory. You can pass multiple paths to list them all at once.
 ```bash
 ls
@@ -106,7 +185,7 @@ ls ~ /usr
 
 ---
 
-### 8. `file`
+### 13. `file`
 Show what type a file is (text, binary, image, etc.).
 ```bash
 file syslog
@@ -119,7 +198,7 @@ file syslog
 
 ---
 
-### 9. `less`
+### 14. `less`
 View a file one screen at a time.
 ```bash
 less syslog
@@ -134,85 +213,6 @@ less syslog
 | `+F` | Follow the file as it grows (like `tail -f`). |
 
 > See [File Navigation](../viewing/file-navigation.md) for the full list of in-viewer shortcuts, and the [Linux Directory Structure](../files/directory-structure.md) reference for files worth paging through (e.g. `less /var/log/syslog`).
-
----
-
-## Getting help
-
-### 10. `man`
-Show the manual page for a command — the built-in docs for options and usage.
-```bash
-man ls
-```
-
-| Option / Key | What it does |
-|---|---|
-| `-k <word>` | Search all manual pages for `word` (e.g. `man -k copy`). |
-| `<n> <cmd>` | Open a specific section, e.g. `man 5 passwd` for the file format. |
-| `/text` | Search within the page (it opens in `less`, so the same keys apply). |
-| `q` | Quit the manual viewer. |
-
-> Pages are grouped into sections (1 = commands, 5 = file formats, 8 = admin commands). If a name exists in several, `man` shows section 1 unless you ask for another.
-
----
-
-### 11. `help`
-Show usage help for shell **built-in** commands — the ones `man` doesn't cover (`cd`, `alias`, `type`, etc.).
-```bash
-help cd
-```
-
-| Option | What it does |
-|---|---|
-| `-d` | Short one-line description only. |
-| *(no args)* | List all available shell builtins. |
-
-> `man` documents external programs; `help` documents Bash builtins. If `man cd` fails, try `help cd`.
-
----
-
-### 12. `whatis`
-Show the one-line description of a command (the summary line from its manual page).
-```bash
-whatis ls
-```
-
-| Option | What it does |
-|---|---|
-| `-w` | Match using wildcards, e.g. `whatis -w "cp*"`. |
-
-> Reads a prebuilt index; if a new command isn't found, refresh it with `sudo mandb`.
-
----
-
-### 13. `apropos`
-Search the manual page **descriptions** by keyword — find a command when you only know what it should do. Same as `man -k`.
-```bash
-apropos "copy files"
-```
-
-| Option | What it does |
-|---|---|
-| `-e` | Exact keyword match only. |
-| `-a` | Require **all** keywords to match (AND instead of OR). |
-
-> The flip side of `whatis`: `whatis` takes a command name and returns its description; `apropos` takes a description and returns command names.
-
----
-
-### 14. `info`
-Read the GNU **Info** manual for a command — often longer and more tutorial-style than `man`.
-```bash
-info coreutils
-```
-
-| Key | What it does |
-|---|---|
-| `Space` / `Backspace` | Page down / up. |
-| `n` / `p` | Jump to the next / previous node. |
-| `q` | Quit. |
-
-> Falls back to the man page when no Info manual exists for the command.
 
 ---
 

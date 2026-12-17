@@ -19,22 +19,22 @@ Reference notes for the Linux commands and shell behaviour I use when working in
 | #                                   | Command                                   | Description                                |
 |-------------------------------------|-------------------------------------------|--------------------------------------------|
 | **Getting help**                    |                                           |                                            |
-| 10                                  | [`man`](commands/commands.md#10-man)      | Show the manual page for a command.    |
-| 11                                  | [`help`](commands/commands.md#11-help)    | Show help for shell built-in commands. |
-| 12                                  | [`whatis`](commands/commands.md#12-whatis)| One-line description of a command.     |
-| 13                                  | [`apropos`](commands/commands.md#13-apropos)| Search man descriptions by keyword.  |
-| 14                                  | [`info`](commands/commands.md#14-info)    | Read the GNU Info manual.              |
+| 1                                   | [`man`](commands/commands.md#1-man)       | Show the manual page for a command.    |
+| 2                                   | [`help`](commands/commands.md#2-help)     | Show help for shell built-in commands. |
+| 3                                   | [`whatis`](commands/commands.md#3-whatis) | One-line description of a command.     |
+| 4                                   | [`apropos`](commands/commands.md#4-apropos)| Search man descriptions by keyword.   |
+| 5                                   | [`info`](commands/commands.md#5-info)     | Read the GNU Info manual.              |
 | **System information**              |                                           |                                            |
-| 1                                   | [`date`](commands/commands.md#1-date)     | Show the current date and time.        |
-| 2                                   | [`uptime`](commands/commands.md#2-uptime) | Show how long the system has been running. |
-| 3                                   | [`df`](commands/commands.md#3-df)         | Show disk space usage per filesystem.  |
-| 4                                   | [`free`](commands/commands.md#4-free)     | Show memory (RAM) usage.               |
+| 6                                   | [`date`](commands/commands.md#6-date)     | Show the current date and time.        |
+| 7                                   | [`uptime`](commands/commands.md#7-uptime) | Show how long the system has been running. |
+| 8                                   | [`df`](commands/commands.md#8-df)         | Show disk space usage per filesystem.  |
+| 9                                   | [`free`](commands/commands.md#9-free)     | Show memory (RAM) usage.               |
 | **Navigating and inspecting files** |                                           |                                            |
-| 5                                   | [`pwd`](commands/commands.md#5-pwd)       | Print the current directory.           |
-| 6                                   | [`cd`](commands/commands.md#6-cd)         | Change directory.                      |
-| 7                                   | [`ls`](commands/commands.md#7-ls)         | List files.                            |
-| 8                                   | [`file`](commands/commands.md#8-file)     | Show what type a file is.              |
-| 9                                   | [`less`](commands/commands.md#9-less)     | View a file one screen at a time.      |
+| 10                                  | [`pwd`](commands/commands.md#10-pwd)      | Print the current directory.           |
+| 11                                  | [`cd`](commands/commands.md#11-cd)        | Change directory.                      |
+| 12                                  | [`ls`](commands/commands.md#12-ls)        | List files.                            |
+| 13                                  | [`file`](commands/commands.md#13-file)    | Show what type a file is.              |
+| 14                                  | [`less`](commands/commands.md#14-less)    | View a file one screen at a time.      |
 | **Working with commands**           |                                           |                                            |
 | 15                                  | [`type`](commands/commands.md#15-type)    | Show how a command name is interpreted.|
 | 16                                  | [`alias`](commands/commands.md#16-alias)  | Create a shortcut for a longer command.|
