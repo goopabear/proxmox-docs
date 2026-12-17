@@ -18,6 +18,12 @@ Reference notes for the Linux commands and shell behaviour I use when working in
 
 | #                                   | Command                                   | Description                                |
 |-------------------------------------|-------------------------------------------|--------------------------------------------|
+| **Getting help**                    |                                           |                                            |
+| 10                                  | [`man`](commands/commands.md#10-man)      | Show the manual page for a command.    |
+| 11                                  | [`help`](commands/commands.md#11-help)    | Show help for shell built-in commands. |
+| 12                                  | [`whatis`](commands/commands.md#12-whatis)| One-line description of a command.     |
+| 13                                  | [`apropos`](commands/commands.md#13-apropos)| Search man descriptions by keyword.  |
+| 14                                  | [`info`](commands/commands.md#14-info)    | Read the GNU Info manual.              |
 | **System information**              |                                           |                                            |
 | 1                                   | [`date`](commands/commands.md#1-date)     | Show the current date and time.        |
 | 2                                   | [`uptime`](commands/commands.md#2-uptime) | Show how long the system has been running. |
@@ -29,12 +35,6 @@ Reference notes for the Linux commands and shell behaviour I use when working in
 | 7                                   | [`ls`](commands/commands.md#7-ls)         | List files.                            |
 | 8                                   | [`file`](commands/commands.md#8-file)     | Show what type a file is.              |
 | 9                                   | [`less`](commands/commands.md#9-less)     | View a file one screen at a time.      |
-| **Getting help**                    |                                           |                                            |
-| 10                                  | [`man`](commands/commands.md#10-man)      | Show the manual page for a command.    |
-| 11                                  | [`help`](commands/commands.md#11-help)    | Show help for shell built-in commands. |
-| 12                                  | [`whatis`](commands/commands.md#12-whatis)| One-line description of a command.     |
-| 13                                  | [`apropos`](commands/commands.md#13-apropos)| Search man descriptions by keyword.  |
-| 14                                  | [`info`](commands/commands.md#14-info)    | Read the GNU Info manual.              |
 | **Working with commands**           |                                           |                                            |
 | 15                                  | [`type`](commands/commands.md#15-type)    | Show how a command name is interpreted.|
 | 16                                  | [`alias`](commands/commands.md#16-alias)  | Create a shortcut for a longer command.|
