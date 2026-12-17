@@ -264,3 +264,151 @@ chmod 644 notes.txt      # rw-r--r--
 | `-v` | Verbose — report each file changed. |
 
 > This is just the summary. See the [File Permissions and Ownership](../files/permissions.md#changing-permissions--chmod) reference for the full `rwx` / octal breakdown and the related `chown`, `chgrp`, and `umask` commands.
+
+---
+
+## Identity and privileges
+
+Who you are on the system decides what you're allowed to do. These commands answer "who am I?", "who else is here?", and "how do I act as someone else?".
+
+### 18. `whoami`
+Print the username you're currently acting as.
+```bash
+whoami
+```
+
+> Handy after a `sudo su` or when you've lost track of which account a shell is running as. For your *original* login name (ignoring any `su`), use `logname`.
+
+---
+
+### 19. `id`
+Show your user ID (UID), primary group ID (GID), and **every** group you belong to. This is the fullest answer to "what am I?".
+```bash
+id
+id marcus          # look up another user
+```
+
+| Option | What it does |
+|---|---|
+| `-u` | Print just the numeric UID. |
+| `-un` | Print just the username (same as `whoami`). |
+| `-g` | Print just the primary group's GID. |
+| `-G` | Print the IDs of all groups you're in. |
+| `-n` | Show names instead of numbers (pair with `-g`/`-G`). |
+
+> Your group membership is what the **group** permission bits act on — see [File Permissions and Ownership](../files/permissions.md#the-three-classes-user-group-other). `id` is how you check which groups those are.
+
+---
+
+### 20. `groups`
+List the group **names** you belong to — a shorter, friendlier version of `id -Gn`.
+```bash
+groups
+groups marcus      # list another user's groups
+```
+
+> If you were just added to a group (e.g. `docker`), it won't show here until you log out and back in — group membership is read at login.
+
+---
+
+### 21. `who`
+Show who is currently logged in: username, terminal, and login time.
+```bash
+who
+```
+
+| Option | What it does |
+|---|---|
+| `-a` | All details (boot time, run level, dead processes, etc.). |
+| `-b` | Show the time of the last system boot. |
+| `-H` | Print a header row above the columns. |
+
+---
+
+### 22. `w`
+Like `who`, but also shows **what each user is doing** — their current process — plus system load and uptime at the top.
+```bash
+w
+```
+
+| Option | What it does |
+|---|---|
+| `-h` | Omit the header line. |
+| `-s` | Short format (drop login time and CPU columns). |
+
+> `who` answers "who's here?"; `w` answers "who's here and what are they running?".
+
+---
+
+### 23. `last`
+Show a **history** of logins and logouts (reads `/var/log/wtmp`), most recent first.
+```bash
+last
+last marcus        # only this user's sessions
+last -n 10         # last 10 entries
+```
+
+| Option | What it does |
+|---|---|
+| `-n <num>` | Limit to the most recent `num` entries. |
+| `-x` | Also show shutdowns and run-level changes. |
+| `-F` | Show full login/logout dates and times. |
+
+> `reboot` as a username (`last reboot`) lists every time the machine booted — useful for spotting an unexpected restart.
+
+---
+
+### 24. `sudo`
+Run a **single** command as the superuser (root), or as another user with `-u`. You authenticate with *your own* password, and your access is governed by `/etc/sudoers`.
+```bash
+sudo apt update
+sudo -u postgres psql        # run as the postgres user
+```
+
+| Option | What it does |
+|---|---|
+| `-i` | Start a fresh **login** shell as root (loads root's environment). |
+| `-s` | Start a shell as root using your current environment. |
+| `-u <user>` | Run as `<user>` instead of root. |
+| `-l` | List what commands you're allowed to run via `sudo`. |
+| `-k` | Forget the cached credentials (next `sudo` re-prompts). |
+
+> `sudo` briefly caches your password (a few minutes) so back-to-back commands don't each re-prompt. Prefer `sudo <command>` over a permanent root shell — it keeps a log of what was run and limits the blast radius.
+
+---
+
+### 25. `su`
+**Switch user** — start a new shell as another user (root by default). Unlike `sudo`, you enter the *target* user's password.
+```bash
+su - marcus        # switch to marcus with a full login shell
+su -               # switch to root (note the dash)
+```
+
+| Option | What it does |
+|---|---|
+| `-` or `-l` | Make it a **login** shell: load the target user's environment and home dir. Almost always what you want. |
+| `-c '<cmd>'` | Run a single command as that user, then return. |
+
+> The leading `-` matters: `su -` gives you root's full environment (`PATH`, home, etc.), while a bare `su` keeps *your* environment, which often causes "command not found" surprises. On most modern systems the root account is locked, so `sudo -i` is the usual way in rather than `su -`.
+
+---
+
+### 26. `passwd`
+Change a password. With no argument it changes **your own**; root (via `sudo`) can change anyone's.
+```bash
+passwd                     # change my own password
+sudo passwd marcus         # change marcus's password
+```
+
+| Option | What it does |
+|---|---|
+| `-l` | Lock an account (disable its password). *(root only)* |
+| `-u` | Unlock a locked account. *(root only)* |
+| `-S` | Show an account's password status. *(root only)* |
+| `-e` | Expire the password now, forcing a change at next login. *(root only)* |
+
+> You'll be asked for the current password first (unless you're root changing someone else's).
+
+---
+
+> **Related, one line each:** `logname` (your original login name, ignoring `su`) · `users` (just the logged-in usernames, space-separated) · `tty` (which terminal device this shell is on) · `newgrp <group>` (switch your *active* group for new files without logging out) · `getent passwd <user>` / `getent group <group>` (look up accounts and groups, including network/LDAP ones that aren't in the local files).

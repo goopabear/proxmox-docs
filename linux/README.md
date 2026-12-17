@@ -40,6 +40,16 @@ Reference notes for the Linux commands and shell behaviour I use when working in
 | 16                                  | [`alias`](commands/commands.md#16-alias)  | Create a shortcut for a longer command.|
 | **Permissions**                     |                                           |                                            |
 | 17                                  | [`chmod`](commands/commands.md#17-chmod)  | Change a file's permission bits. → [full reference](files/permissions.md) |
+| **Identity and privileges**         |                                           |                                            |
+| 18                                  | [`whoami`](commands/commands.md#18-whoami)| Print the user I'm acting as.          |
+| 19                                  | [`id`](commands/commands.md#19-id)        | Show my UID, GID, and all my groups.   |
+| 20                                  | [`groups`](commands/commands.md#20-groups)| List the groups I belong to.           |
+| 21                                  | [`who`](commands/commands.md#21-who)      | Who is currently logged in.            |
+| 22                                  | [`w`](commands/commands.md#22-w)          | Who's logged in and what they're doing.|
+| 23                                  | [`last`](commands/commands.md#23-last)    | Login/logout history.                  |
+| 24                                  | [`sudo`](commands/commands.md#24-sudo)    | Run one command as root (or another user). |
+| 25                                  | [`su`](commands/commands.md#25-su)        | Switch to another user's shell.        |
+| 26                                  | [`passwd`](commands/commands.md#26-passwd)| Change a password.                     |
 
 ---
 

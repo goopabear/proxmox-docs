@@ -53,6 +53,8 @@ Each group of three is always in the order **r w x**:
 
 There's also `a` (**all**) meaning all three at once. The owner and group are shown by `ls -l` (the `marcus  staff` columns above).
 
+> Which class applies to *you* depends on who you are: run [`whoami`](../commands/commands.md#18-whoami) and [`id`](../commands/commands.md#19-id) to see your user and groups. You get the **user** bits if you own the file, the **group** bits if you're in its group, and the **other** bits otherwise.
+
 ---
 
 ## Octal (numeric) notation
