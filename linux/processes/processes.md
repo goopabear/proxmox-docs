@@ -124,7 +124,52 @@ killall firefox
 | `-i` | Interactive — ask before killing each match. |
 | `-u <user>` | Only kill processes owned by `<user>`. |
 
-> `killall` matches the exact process name. `pkill` is similar but matches patterns (`pkill -f "python app.py"`). Be careful: a typo can take down more than you meant.
+> `killall` matches the exact process name. `pkill` (below) is similar but matches patterns. Be careful: a typo can take down more than you meant.
+
+---
+
+### 8. `pgrep`
+Look up process IDs by **name or pattern** — like running `ps | grep`, but without matching the `grep` itself.
+```bash
+pgrep sshd
+```
+
+| Option | What it does |
+|---|---|
+| `-l` | Also print each process's name, not just the PID. |
+| `-a` | Print the full command line for each match. |
+| `-f` | Match against the whole command line, not just the process name. |
+| `-u <user>` | Only processes owned by `<user>`. |
+| `-n` / `-o` | Only the newest (`-n`) or oldest (`-o`) matching process. |
+
+```bash
+pgrep -a nginx                 # PIDs + full command lines
+pgrep -f "python app.py"       # match the full command line
+```
+
+> `pgrep` only *finds* PIDs — it doesn't touch the processes. Feed its output to another command, e.g. `kill $(pgrep -f app.py)`, or use `pkill` to find and signal in one step.
+
+---
+
+### 9. `pkill`
+Signal processes by **name or pattern** — `pgrep` plus a signal, so it finds *and* kills in one step.
+```bash
+pkill firefox
+```
+
+| Option | What it does |
+|---|---|
+| `-9` / `-TERM` | Which signal to send (default is TERM, like `kill`). |
+| `-f` | Match the whole command line (needed for things like `python app.py`). |
+| `-u <user>` | Only kill processes owned by `<user>`. |
+| `-i` | Match the name case-insensitively. |
+
+```bash
+pkill -9 -f "python app.py"    # force-kill by full command line
+pkill -u bob                   # kill all of bob's processes
+```
+
+> `pkill` and `pgrep` share the same matching options, so test a pattern with `pgrep` first to see what it would hit before `pkill` acts on it. Unlike `killall`, `pkill` matches *substrings* by default, so `pkill ssh` also catches `sshd` — be specific.
 
 ---
 
@@ -132,7 +177,7 @@ killall firefox
 
 Every process has a **niceness** from `-20` (highest priority, greedy) to `19` (lowest, most "nice" to others). Only root can set a *negative* niceness.
 
-### 8. `nice`
+### 10. `nice`
 Start a program with a modified scheduling priority.
 ```bash
 nice -n 10 ./long-task.sh
@@ -146,7 +191,7 @@ nice -n 10 ./long-task.sh
 
 ---
 
-### 9. `renice`
+### 11. `renice`
 Change the priority of a process that's **already running**.
 ```bash
 renice -n 5 -p 1234
@@ -164,7 +209,7 @@ renice -n 5 -p 1234
 
 ## Keeping a command alive
 
-### 10. `nohup`
+### 12. `nohup`
 Run a command immune to hangups, so it keeps running after you log out or the terminal closes.
 ```bash
 nohup ./server.sh &
@@ -178,7 +223,7 @@ nohup ./server.sh &
 
 > These need root — prefix with `sudo`. They affect the **whole machine**, so double-check which host you're on first.
 
-### 11. `halt` / `poweroff` / `reboot`
+### 13. `halt` / `poweroff` / `reboot`
 Stop, power off, or restart the system immediately.
 ```bash
 sudo poweroff
@@ -193,7 +238,7 @@ sudo reboot
 
 ---
 
-### 12. `shutdown`
+### 14. `shutdown`
 Shut down or reboot in a controlled way, optionally after a delay and with a warning to logged-in users.
 ```bash
 sudo shutdown -h now        # halt immediately
@@ -226,6 +271,8 @@ sudo shutdown -c                               # changed my mind
 | Terminate a process (politely) | `kill 1234` |
 | Force-kill a stuck process | `kill -9 1234` |
 | Kill every process by name | `killall <name>` |
+| Find PIDs by name/pattern | `pgrep -a <name>` |
+| Signal by name/pattern | `pkill -f <pattern>` |
 | Start a low-priority task | `nice -n 10 <cmd>` |
 | Reprioritise a running process | `renice -n 5 -p 1234` |
 | Survive logout | `nohup <cmd> &` |

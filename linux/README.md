@@ -126,13 +126,15 @@ How the shell expands what you type *before* a command runs. These three topics 
 | **Signalling / stopping**  |                                                |                                             |
 | 6                          | [`kill`](processes/processes.md#6-kill)        | Send a signal to a process by PID.          |
 | 7                          | [`killall`](processes/processes.md#7-killall)  | Kill processes by name.                     |
+| 8                          | [`pgrep`](processes/processes.md#8-pgrep)      | Find process IDs by name or pattern.        |
+| 9                          | [`pkill`](processes/processes.md#9-pkill)      | Signal processes by name or pattern.        |
 | **Scheduling priority**    |                                                |                                             |
-| 8                          | [`nice`](processes/processes.md#8-nice)        | Start a program with modified priority.     |
-| 9                          | [`renice`](processes/processes.md#9-renice)    | Change a running process's priority.        |
+| 10                         | [`nice`](processes/processes.md#10-nice)       | Start a program with modified priority.     |
+| 11                         | [`renice`](processes/processes.md#11-renice)   | Change a running process's priority.        |
 | **Persistence / power**    |                                                |                                             |
-| 10                         | [`nohup`](processes/processes.md#10-nohup)     | Run a command immune to hangups.            |
-| 11                         | [`halt`/`poweroff`/`reboot`](processes/processes.md#11-halt--poweroff--reboot) | Halt, power off, or restart. |
-| 12                         | [`shutdown`](processes/processes.md#12-shutdown) | Shut down or reboot, optionally delayed.  |
+| 12                         | [`nohup`](processes/processes.md#12-nohup)     | Run a command immune to hangups.            |
+| 13                         | [`halt`/`poweroff`/`reboot`](processes/processes.md#13-halt--poweroff--reboot) | Halt, power off, or restart. |
+| 14                         | [`shutdown`](processes/processes.md#14-shutdown) | Shut down or reboot, optionally delayed.  |
 
 ---
 
